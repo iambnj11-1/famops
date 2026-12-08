@@ -1,7 +1,7 @@
 // famops demo backend. Everything runs in this browser tab: no server, no accounts, no real data.
 // It answers the same /api calls the real app makes, with made-up sample data saved in localStorage.
 (() => {
-  const STORE = "famops-demo-v1";
+  const STORE = "famops-demo-v2";
   try { localStorage.setItem("key", "demo"); } catch {}
 
   const iso = (add = 0) => {
@@ -38,7 +38,12 @@
       [5, "Set the monthly savings goal", 2, "planned", 6, "todo", null, 0, ""],
       [6, "Schedule the oil change", 2, "product", 9, "todo", null, 0, ""],
       [1, "Replace the cabinet handles", 1, "done", -6, "todo", null, 0, ""],
-      [3, "Pick up the uniform order", 2, "done", -4, "todo", null, 0, ""]
+      [3, "Pick up the uniform order", 2, "done", -4, "todo", null, 0, ""],
+      [3, "Return the library books", 2, "todo", 0, "todo", 2, 0, "Due back today."],
+      [1, "Call the plumber about the faucet", 3, "doing", 0, "doing", 2, 0, ""],
+      [2, "Renew the car registration", 3, "todo", -2, "todo", 2, 0, "Overdue, do this first."],
+      [5, "Pay the electric bill", 3, "product", 1, "todo", null, 0, ""],
+      [4, "Buy tomato seedlings", 1, "product", 2, "todo", null, 0, ""]
     ];
     const counters = {};
     const backlog = rows.map((r, i) => {
