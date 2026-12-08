@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>famops · demo</title>
+<link rel="icon" href="/avatars/famops.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#12142b;background:var(--page);font-synthesis:none;--nav:#14172a;--nav-active:#3a3e5e;--accent:#4f63f6;--amber:#ffb340;--ink:#12142b;--muted:#5a5f76;--line:#e6e8f0;--paper:#fff;--page:#f6f7fb;--rail:#f0f1f7;--link:#3345d6;--link2:#2b3aa8;--ink2:#3b3f55;--line2:#d5d9ea;--line3:#eef0f6;--soft:#f0f2f9;--lav:#dde1ff;--lime:#e6f5b0;--peach:#ffe1cf;--butter:#fff1c4;--mint:#d4f3e6;--rose:#fbdde7}
+*{box-sizing:border-box}body{margin:0;min-width:320px;background:var(--page);color:var(--ink);font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}button,input,select,textarea{font:inherit}button,a,input,select,textarea{min-height:44px}button{cursor:pointer}a{color:var(--link)}a:hover{color:var(--link2)}[hidden]{display:none!important}
+.layout{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}.sidebar{background:var(--nav);color:#c3c8e0;padding:20px 14px;display:flex;flex-direction:column;gap:8px}.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 20px;color:#fff;text-decoration:none;font-size:23px;font-weight:800;letter-spacing:-.5px}.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--amber);color:var(--nav);display:grid;place-items:center;font-size:19px}
+.navgroup{display:grid;gap:4px}.navlink,.logout{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#c3c8e0;text-align:left;text-decoration:none;font-size:14px;font-weight:600}.navlink:hover,.logout:hover{background:#242842;color:#fff}.navlink[aria-current=page]{background:var(--nav-active);color:#fff}.navicon{width:22px;text-align:center;font-size:17px}.navdivider{height:1px;background:#303450;margin:12px 8px}.sidebar-spacer{flex:1}
+.premium{margin:24px 2px 4px;padding:18px 14px 14px;border-radius:16px;background:linear-gradient(145deg,#087e78,#5644d7);color:white;text-align:center}.crown{width:38px;height:38px;margin:-32px auto 10px;border:3px solid #fff4;border-radius:50%;background:#ffc83d;color:var(--nav);display:grid;place-items:center;font-size:18px}.premium b{display:block;font-size:15px}.premium p{margin:4px 0 12px;font-size:12px;line-height:1.45}.premium a{display:grid;place-items:center;border-radius:9px;background:var(--paper);color:var(--nav);font-weight:700;text-decoration:none}
+.workspace{min-width:0;display:grid;grid-template-rows:76px minmax(0,1fr)}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 28px;background:var(--paper);border-bottom:1px solid var(--line)}.top-actions{display:flex;align-items:center;gap:20px}.look-link{font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}.profile{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}.profile img{width:42px;height:42px;border-radius:50%;object-fit:cover}.profile b,.profile small{display:block}.profile small{color:var(--muted);font-size:12px}.content-grid{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 326px;align-items:start}.content-grid:has(#rail[hidden]){grid-template-columns:minmax(0,1fr)}.main{min-width:0;padding:28px;display:flex;flex-direction:column;gap:24px}.rail{min-height:calc(100vh - 76px);padding:26px 20px;background:var(--rail);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:20px}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.page-head h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.7px}.subhead{margin:5px 0 0;color:var(--muted);font-size:13px}.button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 16px;border:1px solid transparent;border-radius:11px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}.button:hover{background:#364bdc;color:#fff}.button.dark{background:var(--nav)}.button.light{background:var(--paper);border-color:var(--line2);color:var(--link)}.button.ghost{background:transparent;border-color:var(--line);color:var(--ink2)}.button.danger{background:#a11c1c}.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.section-title h2{margin:0;font-size:20px;letter-spacing:-.3px}.section-title a{font-size:13px;font-weight:700;text-decoration:none}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}.panel h3{margin:0 0 12px;font-size:16px}.section{display:flex;flex-direction:column;gap:12px}.approval-empty{min-height:118px;display:flex;align-items:center;gap:14px;padding:18px;border-radius:15px;background:var(--lav);color:var(--link2)}.approval-mark{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--paper);font-size:21px;color:var(--link)}.approval-empty b{display:block;font-size:16px}.approval-empty p{margin:3px 0 0;color:var(--ink2);font-size:13px}
+.task-line{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line3)}.task-line:last-child{border-bottom:0}.task-line input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--accent)}.task-main{flex:1;min-width:0}.task-main b{display:block;overflow-wrap:anywhere;font-size:14px}.task-main small{display:block;margin-top:3px;color:var(--muted);font-size:12px}.pill{display:inline-flex;align-items:center;min-height:28px;padding:4px 10px;border-radius:999px;background:#eceef5;color:var(--ink2);font-size:11px;font-weight:800;white-space:nowrap}.pill.critical{background:#ffe0e0;color:#a11c1c}.pill.medium{background:var(--paper)1c4;color:#7a5600}.pill.low{background:#e4edff;color:var(--link2)}.pill.active{background:var(--lav);color:var(--link2)}.pill.done{background:#d9f5e5;color:#0f6a39}.pill.doing{background:var(--lav);color:var(--link2)}.pill.overdue{background:#ffe0e0;color:#a11c1c}.pill.today{background:var(--paper)1c4;color:#7a5600}.pill.muted{background:var(--page);color:var(--muted)}
+.sprint-card{display:flex;flex-direction:column;gap:16px}.sprint-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.sprint-top b{font-size:17px}.sprint-top small{display:block;color:var(--muted);font-size:12px}.counts{display:flex;gap:16px;color:var(--ink2)}.counts b{display:block;text-align:center;color:var(--ink);font-size:19px}.progress{height:9px;overflow:hidden;border-radius:99px;background:var(--soft)}.progress i{height:100%;display:block;border-radius:99px;background:var(--accent)}.week-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.week-day{min-width:0;padding:8px;border-radius:10px;background:#f7f8fc;text-align:center;color:var(--muted);font-size:11px}.week-day.today{background:var(--lav);color:var(--link2);font-weight:800}.week-day span{display:block;margin-top:4px;font-size:12px}.week-day small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+.project-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.project-card{min-height:116px;padding:17px;border-radius:15px;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:5px}.project-card:hover{filter:brightness(.97);color:var(--ink)}.project-card b{font-size:15px;overflow-wrap:anywhere}.project-card small{color:var(--ink2)}.project-card:nth-child(6n+1){background:var(--lav)}.project-card:nth-child(6n+2){background:var(--lime)}.project-card:nth-child(6n+3){background:var(--peach)}.project-card:nth-child(6n+4){background:var(--butter)}.project-card:nth-child(6n+5){background:var(--mint)}.project-card:nth-child(6n){background:var(--rose)}
+.rail-card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:16px}.rail-card h3{margin:0 0 12px;font-size:16px}.cal-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:12px;font-weight:700;font-size:12px}.calendar-week{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.calendar-day{min-width:0;padding:5px 1px;border-radius:20px;color:var(--muted);font-size:10px}.calendar-day b{display:grid;place-items:center;width:30px;height:30px;margin:4px auto 0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:11px}.calendar-day.today b{background:var(--accent);color:#fff}.calendar-day i{display:block;height:4px;width:4px;margin:4px auto 0;border-radius:50%;background:var(--accent)}.doing-count{font-size:13px;color:var(--muted)}.doing-bars{display:flex;gap:8px;margin-top:12px}.doing-bars i{height:9px;flex:1;border-radius:9px;background:var(--soft)}.doing-bars i.on{background:var(--accent)}.activity{display:flex;flex-direction:column;gap:12px}.activity-row{display:flex;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--line3)}.activity-row:last-child{border:0;padding-bottom:0}.activity-row img{width:36px;height:36px;flex:none;border-radius:50%;object-fit:cover}.activity-row b{display:block;font-size:12px}.activity-row small{display:block;color:var(--muted);font-size:11px;line-height:1.4}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{min-height:40px;padding:7px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--paper);color:var(--ink2);font-weight:700}.chip[aria-pressed=true]{border-color:var(--nav);background:var(--nav);color:#fff}
+.table-wrap{overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:15px}.data-table{width:100%;min-width:1020px;border-collapse:collapse;font-size:13px}.data-table th{padding:13px 15px;background:var(--soft);color:var(--ink2);text-align:left;font-size:12px}.data-table td{padding:12px 15px;border-top:1px solid var(--line3);vertical-align:middle}.data-table td:first-child{font-weight:800;color:var(--ink2);white-space:nowrap}.data-table a{color:var(--ink);font-weight:700}.data-table .severity{white-space:nowrap}.cell-edit{width:100%;min-width:150px;padding:6px 8px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);text-align:left;overflow-wrap:anywhere}.cell-edit:hover,.cell-edit:focus-visible{border-color:var(--line2);background:var(--paper)}.cell-edit.auto{color:var(--muted);font-weight:500;font-style:italic}.inline-edit{width:100%;min-width:160px;padding:8px;border:1px solid var(--accent);border-radius:8px;background:var(--paper);color:var(--ink)}
+.quick-add{display:grid;grid-template-columns:minmax(160px,2fr) minmax(150px,1fr) 145px 155px auto;gap:8px;align-items:end}.field{display:flex;flex-direction:column;gap:5px;color:var(--ink2);font-size:12px;font-weight:700}.field input,.field select,.field textarea,.quick-add input,.quick-add select{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--line2);border-radius:10px;background:var(--paper);color:var(--ink)}.field textarea{min-height:90px;resize:vertical}.no-date{display:flex;gap:8px;align-items:center;min-height:44px;color:var(--ink2);font-size:12px}.no-date input{width:18px;height:18px;min-height:18px;accent-color:var(--accent)}
+.board-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 16px;background:var(--paper);border:1px solid var(--line);border-radius:14px}.board-strip b{margin-right:4px}.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.board-column{min-height:260px;padding:14px;border-radius:15px;background:var(--soft)}.board-column h2{margin:0 0 12px;font-size:15px}.board-cards{display:flex;flex-direction:column;gap:9px}.board-task{padding:13px;border:1px solid var(--line2);border-radius:12px;background:var(--paper);display:flex;flex-direction:column;gap:9px}.board-task[draggable=true]{cursor:grab}.board-task h3{margin:0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}.board-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.board-task select{width:100%;min-height:40px;padding:6px 8px;border:1px solid var(--line2);border-radius:8px;background:var(--paper);color:var(--ink2);font-size:12px}.drop-hint{padding:22px 10px;border:2px dashed #c4c9dd;border-radius:11px;text-align:center;color:var(--muted);font-size:12px}
+.agent-layout{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(360px,1.1fr);gap:18px;align-items:start}.agent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.agent-card{min-height:160px;padding:15px;border:2px solid var(--line);border-radius:15px;background:var(--paper);display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left}.agent-card[aria-pressed=true]{border-color:var(--accent)}.agent-card img{width:54px;height:54px;border:2px solid var(--line2);border-radius:50%;object-fit:cover}.agent-card b{display:block;font-size:14px}.agent-card small{display:block;color:var(--ink2);font-size:11px;line-height:1.4}.agent-chat{min-height:640px;display:flex;flex-direction:column;overflow:hidden}.agent-intro{text-align:center;padding:8px 0 16px;border-bottom:1px solid var(--line)}.agent-intro img{width:92px;height:92px;border:3px solid var(--amber);border-radius:50%;object-fit:cover}.agent-intro h2{margin:8px 0 2px;font-size:20px}.agent-intro p{margin:0;color:var(--muted);font-size:12px}.agent-frame{width:100%;height:470px;border:0;background:#0d0f14;border-radius:12px}
+.embed-frame{width:100%;height:calc(100vh - 232px);min-height:420px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}.settings-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line3)}.settings-row:last-child{border-bottom:0}.settings-row p{margin:3px 0 0;color:var(--muted);font-size:12px}.empty{padding:18px;border-radius:12px;background:var(--page);color:var(--muted);text-align:center}.message{min-height:20px;color:#a11c1c;font-size:13px}.modal{width:min(92vw,650px);max-height:88vh;overflow:auto;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink)}.modal::backdrop{background:#10142699}.modal h2{margin:0 0 7px}.modal p{color:var(--muted)}.modal form{display:flex;flex-direction:column;gap:12px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.pick-row{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(130px,160px);gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line3)}.pick-row input[type=checkbox]{width:18px;height:18px;min-height:18px;accent-color:var(--accent)}.pick-row input[type=date]{min-height:40px;padding:6px;border:1px solid var(--line2);border-radius:8px}
+#login{width:min(92vw,400px);margin:12vh auto;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:0 10px 30px #12142b12}#login h1{margin:0 0 6px;font-size:25px}#login p{color:var(--muted)}#login form{display:flex;gap:8px}#login input{flex:1;min-width:0;padding:10px;border:1px solid var(--line2);border-radius:10px}
+@media(max-width:1180px){.content-grid{grid-template-columns:minmax(0,1fr)}.rail{min-height:0;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rail-card:last-child{grid-column:1/-1}.quick-add{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-add .button{grid-column:1/-1}}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr);align-content:start}.sidebar{padding:10px 12px 12px;gap:6px}.brand{padding:0 4px 8px;font-size:20px}.brand-mark{width:31px;height:31px}.navgroup{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}.navlink,.logout{flex:none;width:auto;min-height:44px;padding:8px 11px;white-space:nowrap;font-size:12px}.navicon{display:none}.navdivider,.sidebar-spacer,.premium{display:none}.workspace{grid-template-rows:62px minmax(0,1fr)}.topbar{padding:8px 14px}.top-actions{gap:12px}.profile img{width:36px;height:36px}.profile small{display:none}.main{padding:20px 14px;gap:20px}.rail{padding:15px 14px;grid-template-columns:minmax(0,1fr)}.rail-card:last-child{grid-column:auto}.page-head h1{font-size:25px}.page-head{align-items:flex-start}.project-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:minmax(0,1fr)}.board-column{min-height:160px}.agent-layout{grid-template-columns:minmax(0,1fr)}.agent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.agent-card{min-height:150px}.agent-chat{min-height:0}.agent-frame{height:64vh;min-height:470px}.embed-frame{height:76vh;min-height:620px}.quick-add{grid-template-columns:minmax(0,1fr)}.quick-add .button{grid-column:auto}.counts{gap:12px}.panel{padding:15px}.pick-row{grid-template-columns:22px minmax(0,1fr)}.pick-row input[type=date]{grid-column:2}}
+@media(max-width:760px){.sidebar{gap:4px}.navgroup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:4px;padding-bottom:0}.navlink,.logout{width:100%;min-width:0;justify-content:center;padding:6px 4px;white-space:normal;text-align:center;line-height:1.2}.logout{align-self:stretch}}
+.agent-layout{grid-template-columns:240px minmax(0,1fr)}.agent-grid{grid-template-columns:1fr;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px}.agent-card{min-height:0;width:100%;padding:8px;border:0;border-radius:10px;flex-direction:row;align-items:center;gap:10px;background:transparent}.agent-card img{width:34px;height:34px;border-width:1px}.agent-card[aria-pressed=true]{background:var(--lav)}.agent-intro{display:grid;grid-template-columns:40px 1fr;column-gap:10px;align-items:center;text-align:left;padding:0 0 10px}.agent-intro img{grid-row:span 2;width:40px;height:40px;border-width:2px}.agent-intro h2{margin:0;font-size:16px}.agent-chat{min-height:0}.agent-frame{background:var(--paper);height:620px;min-height:0}
+@media(min-width:761px){.agent-layout{height:calc(100vh - 228px);min-height:420px;align-items:stretch}.agent-grid{overflow-y:auto;align-content:start}.agent-chat{height:100%}.agent-frame{flex:1;height:auto;min-height:0}}
+@media(min-width:761px) and (max-width:1180px){.agent-layout{grid-template-columns:200px minmax(0,1fr);gap:12px}.agent-card small{display:none}.agent-card{padding:6px 8px}}
+@media(min-width:761px) and (max-height:860px){.navlink,.logout{padding-top:7px;padding-bottom:7px}.premium{margin-top:14px}.premium p{display:none}.sidebar{padding-top:12px;padding-bottom:8px}}
+@media(max-width:760px){.agent-layout{grid-template-columns:minmax(0,1fr)}.agent-frame{height:64vh;min-height:470px}}
+.looksw{display:flex;border:1px solid #363c60;border-radius:999px;padding:3px;gap:2px;background:#1d2140;margin:8px 12px}.looksw button{flex:1;min-height:34px;padding:4px 12px;border:0;border-radius:999px;background:transparent;color:#c3c8e0;font-weight:700;font-size:13px}.looksw button.on{background:#7b8cff;color:#0f1220}
+.burger,.fab,.sheet{display:none}
+@media(max-width:760px){.sidebar{position:sticky;top:0;z-index:40;display:flex;flex-direction:row;flex-wrap:wrap;align-content:flex-start;height:auto;min-height:0;align-items:center;padding:8px 14px;gap:0;max-height:100vh;overflow:auto}.sidebar .brand{padding:0;flex:1}.burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:10px;background:#2a2f4d;color:#fff;font-size:22px}.sidebar .navgroup,.sidebar .logout,.sidebar .looksw{display:none}.sidebar.open .looksw{display:flex;flex:0 0 100%;margin:8px 0 0}.sidebar.open .navgroup{display:flex;flex-direction:column;flex:0 0 100%;gap:2px;padding:8px 0 0}.sidebar.open .navlink,.sidebar.open .logout{display:flex;width:100%;justify-content:flex-start;text-align:left;min-height:46px;padding:10px 12px;font-size:15px;white-space:nowrap}.sidebar.open .logout{flex:0 0 100%;margin-top:4px}.sidebar.open .navicon{display:inline-block}
+.columns{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:14px;gap:12px;margin:0 -14px;padding:0 14px 8px;-webkit-overflow-scrolling:touch}.board-column{flex:0 0 86%;scroll-snap-align:center;min-height:300px}
+.fab{display:block;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:3px solid #ffb340;padding:0;overflow:hidden;background:var(--paper);z-index:50;box-shadow:0 6px 18px rgba(20,23,42,.3)}.fab img{width:100%;height:100%;object-fit:cover}body[data-page=agents] .fab{display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;height:82vh;z-index:60;background:var(--paper);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(20,23,42,.25);display:flex;flex-direction:column}.sheet[hidden]{display:none}.sheet-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}.sheet-picks{display:flex;gap:8px;overflow-x:auto;flex:1}.sheet-pick{flex:none;width:42px;height:42px;border-radius:50%;padding:0;border:2px solid transparent;background:none;overflow:hidden}.sheet-pick[aria-pressed=true]{border-color:#4f63f6}.sheet-pick img{width:100%;height:100%;object-fit:cover}#sheetClose{width:42px;height:42px;border:0;background:var(--soft);border-radius:50%;font-size:22px}.sheet-body{flex:1;min-height:0}.sheet-body iframe{border:0;width:100%;height:100%}}
+html.dark{color-scheme:dark;--rail:#141830;--link:#a9b7ff;--link2:#c9d2ff;--page:#0f1220;--paper:#1a1e32;--ink:#eef0fa;--ink2:#c9cde0;--muted:#a1a7c0;--line:#2b3050;--line2:#363c60;--line3:#262b48;--soft:#232843;--lav:#2d3366;--lime:#3a4420;--peach:#4a3328;--butter:#4a4120;--mint:#1f4a3b;--rose:#4a2938;--accent:#7b8cff}html.dark .premium a{background:#fff;color:#14172a}html.dark .sidebar .navlink{color:#c9cde0}html.dark body{background:var(--page);color:var(--ink)}html.dark .sidebar{background:#0b0d1a}.themebtn{border:1px solid var(--line2);background:var(--paper);color:var(--ink);width:40px;height:40px;border-radius:10px;font-size:18px;cursor:pointer}.themeMobile{display:none}
+@media(max-width:760px){.themeBtnTop{display:none}.themeMobile{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:8px;border:0;border-radius:10px;background:#2a2f4d;color:#fff;font-size:20px}}
+.filter-select{display:none}.head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:760px){.filter-select{display:inline-block;height:44px;border:1px solid var(--line2);border-radius:12px;background:var(--paper);color:var(--ink);padding:0 12px;font:inherit;font-weight:700}.chips{display:none}}
+
+.task-cards{display:none}.task-card{background:var(--paper);border-bottom:1px solid var(--line3);padding:12px 14px;cursor:pointer;-webkit-user-select:none;user-select:none}.task-card:first-child{border-radius:15px 15px 0 0}.task-card:last-child{border-bottom:0;border-radius:0 0 15px 15px}.task-card-top{display:flex;align-items:center;gap:10px}.task-card-top input{width:22px;height:22px;flex:none;accent-color:var(--accent)}.task-card-title{font-size:15px;font-weight:600;color:var(--ink);line-height:1.3;flex:1;min-width:0}.task-card-key{font-size:11px;color:var(--muted)}.task-info{display:none;flex-wrap:wrap;gap:6px;margin:9px 0 0 32px;align-items:center}.task-card.open .task-info{display:flex}.task-card.open{background:var(--soft)}.chip-pick{position:relative;display:inline-flex}.chip-pick select{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px;cursor:pointer}.chip-pick .pill{padding-right:8px}.chip-pick .pill::after{content:" ▾";font-size:10px}
+.taskDialog{width:min(94vw,560px)}.taskDialog .tv-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--muted);font-size:13px}.taskDialog .tv-title{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:600 22px/1.3 inherit;padding:6px 0;margin-bottom:12px}.taskDialog .tv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.taskDialog textarea{width:100%;min-height:150px;resize:vertical;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}.taskDialog .tv-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+@media(max-width:760px){.task-cards{display:block;background:var(--paper);border:1px solid var(--line);border-radius:15px;margin-top:4px}.table-wrap.has-cards{display:none}.taskDialog{width:100vw;max-width:100vw;height:100vh;max-height:100vh;border-radius:0;border:0}}
+@media(max-width:760px){.task-cards{background:transparent;border:0;border-radius:0;display:flex;flex-direction:column;gap:10px;margin-top:6px}.task-card,.task-card:first-child,.task-card:last-child{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 16px}.task-card-top{gap:14px}.task-card-title{font-size:16px;line-height:1.35}.task-card-key{margin-top:3px;font-size:12px}.task-info{margin:14px 0 2px 36px;gap:8px}.task-info .pill,.chip-pick .pill{padding:6px 12px}.task-card.open{background:var(--soft)}.add-toggle{display:inline-flex!important;align-items:center;justify-content:center;width:18px!important;height:18px!important;min-width:18px;min-height:18px;aspect-ratio:1;margin:0;border-radius:50%;border:0;background:var(--accent,#4f63f5);color:#fff;font-size:14px;font-weight:600;line-height:1;flex:none;padding:0;box-shadow:none}.page-head h1:has(.add-toggle){display:flex;align-items:center;gap:12px}.quick-add+.message:empty,#quickMessage:empty{display:none}.chips+*,.filter-select{margin-top:0}.quick-add:not(.show){display:none}.quick-add.show{display:grid}.main{gap:16px}}
+.add-toggle{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:0;background:var(--accent,#4f63f5);color:#fff;font-size:18px;font-weight:600;line-height:1;padding:0;margin-left:12px;cursor:pointer;flex:none}
+.page-head h1:has(.add-toggle){display:flex;align-items:center}
+.quick-add:not(.show){display:none}
+.pj-cards{display:none}
+.task-card-key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.task-card-key .pill,.task-card-key .chip-pick .pill{padding:2px 9px;font-size:11px}
+@media(max-width:760px){
+.task-cards .task-info{margin:8px 0 0 36px;gap:6px;flex-wrap:nowrap;overflow:hidden}
+.task-cards .task-info .pill,.task-cards .task-info .chip-pick .pill{padding:3px 10px;font-size:12px;white-space:nowrap}
+.task-cards .task-info>.pill:first-child{display:block;max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
+.table-wrap.has-cards{display:none}
+.pj-cards{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.pj-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.pj-card-top{display:flex;align-items:center;gap:10px}
+.pj-card-top b{font-size:12px;color:var(--muted);min-width:34px}
+.pj-card-top a{text-decoration:none;flex:1;min-width:0;font-size:16px;font-weight:600;color:var(--ink)}
+.pj-card-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.pj-card-line{font-size:13px;color:var(--ink2);line-height:1.35}
+}
+.quick-add+.message:empty,#quickMessage:empty{display:none}
+</style>
+<script>try{if(localStorage.getItem("famops-theme")==="dark")document.documentElement.classList.add("dark")}catch{}</script>
+</head>
+<body>
+<section id="login" hidden>
+  <h1>famops</h1><p>Loading the demo…</p>
+  <form id="loginForm"><input id="passcode" type="password" autocomplete="current-password" aria-label="Passcode" required><button class="button">Unlock</button></form>
+  <p id="loginNote" aria-live="polite"></p>
+</section>
+<div class="layout" id="app" hidden>
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">F</span> famops</a>
+    <button class="themeMobile" type="button" aria-label="Switch light or dark" data-theme-toggle>☾</button>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="navgroup" aria-label="Main navigation">
+      <a class="navlink" href="#dashboard" data-nav="dashboard"><span class="navicon" aria-hidden="true">▦</span>Dashboard</a>
+      <a class="navlink" href="#project" data-nav="project"><span class="navicon" aria-hidden="true">▱</span>Project</a>
+      <a class="navlink" href="#tasks" data-nav="tasks"><span class="navicon" aria-hidden="true">☷</span>Task list</a>
+      <a class="navlink" href="#board" data-nav="board"><span class="navicon" aria-hidden="true">▤</span>Board</a>
+      <a class="navlink" href="#schedule" data-nav="schedule"><span class="navicon" aria-hidden="true">▦</span>Schedule</a>
+      <a class="navlink" href="#analytics" data-nav="analytics"><span class="navicon" aria-hidden="true">▥</span>Analytics</a>
+    </nav>
+    <div class="navdivider"></div>
+    <nav class="navgroup" aria-label="Settings and support">
+      <a class="navlink" href="#settings" data-nav="settings"><span class="navicon" aria-hidden="true">⚙</span>Settings</a>
+    </nav>
+    <div class="sidebar-spacer"></div>
+        <div class="premium"><b>Demo workspace</b><p>Sample data, saved only in this browser.</p><a href="#" id="resetDemo">Reset demo data</a></div>
+    <button class="logout" id="logout" type="button" hidden></button>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <span class="subhead" id="crumb">Dashboard</span>
+      <div class="top-actions">
+        <button class="themebtn themeBtnTop" type="button" aria-label="Switch light or dark" data-theme-toggle>☾</button>
+        <div class="profile"><img src="/avatars/alex.svg" alt=""><span><b>Alex Rivera</b><small>Demo household</small></span></div>
+      </div>
+    </header>
+    <div class="content-grid">
+      <main class="main" id="view" aria-live="polite"></main>
+      <aside class="rail" id="rail" aria-label="Dashboard overview" hidden></aside>
+    </div>
+  </div>
+
+  <button class="fab" id="fab" type="button" aria-label="Talk to an assistant" hidden></button>
+  <section class="sheet" id="sheet" hidden aria-label="Assistant chat"><div class="sheet-head"><div class="sheet-picks" id="sheetPicks"></div><button id="sheetClose" type="button" aria-label="Close">×</button></div><div class="sheet-body" id="sheetBody"></div></section>
+</div>
+<dialog class="modal" id="startDialog" aria-labelledby="startTitle"></dialog>
+<dialog class="modal" id="finishDialog" aria-labelledby="finishTitle">
+  <h2 id="finishTitle">Finish sprint</h2>
+  <p>Save the retrospective before closing out this sprint.</p>
+  <form id="finishForm">
+    <label class="field">What went well?<textarea name="went_well" required maxlength="2000"></textarea></label>
+    <label class="field">What didn't?<textarea name="didnt" required maxlength="2000"></textarea></label>
+    <label class="field">One thing to change<textarea name="change_next" required maxlength="2000"></textarea></label>
+    <p class="message" id="finishMessage" aria-live="polite"></p>
+    <div class="modal-actions"><button class="button" type="submit">Finish sprint</button><button class="button ghost" type="button" data-close="finishDialog">Cancel</button></div>
+  </form>
+</dialog>
+<dialog class="modal taskDialog" id="taskDialog" aria-label="Task"></dialog>
+<dialog class="modal" id="limitDialog" aria-labelledby="limitTitle"></dialog>
+<p id="toast" class="message" role="status" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;padding:8px 14px;border-radius:10px;background:#fff;box-shadow:0 4px 18px #12142b22" hidden></p>
+<script src="/shared.js"></script>
+<script src="/demo-api.js"></script>
+<script>
+(() => {
+  const LOOK_KEY = "famops-look";
+  try { if (!localStorage.getItem(LOOK_KEY)) localStorage.setItem(LOOK_KEY, "new"); } catch {}
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => [...document.querySelectorAll(selector)];
+  const el = (tag, props = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (key === "className") node.className = value;
+      else if (key === "style" && typeof value === "object") Object.assign(node.style, value);
+      else if (key.startsWith("on") && typeof value === "function") node.addEventListener(key.slice(2).toLowerCase(), value);
+      else if (key.startsWith("aria-") || key.startsWith("data-")) node.setAttribute(key, value);
+      else if (key in node) node[key] = value;
+      else node.setAttribute(key, value);
+    }
+    node.append(...children.flat().filter(child => child !== null && child !== undefined));
+    return node;
+  };
+  const { PRIORITY, STATE, LIMIT, statusOf, wouldExceedDoingLimit, createApi, createSend, isoDay, niceDate, shift, clock } = window.FamopsShared;
+  const app = $("#app"), login = $("#login"), loginNote = $("#loginNote"), passcode = $("#passcode"), view = $("#view"), rail = $("#rail"), toast = $("#toast");
+  let key = "";
+  try { key = localStorage.getItem("key") || ""; } catch {}
+  function lock(message = "") {
+    app.hidden = true;
+    login.hidden = false;
+    loginNote.textContent = message;
+  }
+  const api = createApi({ getKey: () => key, setKey: value => { key = value; }, onUnauthorized: lock });
+  let toastTimer;
+  function note(message) {
+    toast.textContent = message;
+    toast.hidden = !message;
+    clearTimeout(toastTimer);
+    if (message) toastTimer = setTimeout(() => { toast.hidden = true; }, 5000);
+  }
+  const showError = error => note(error?.message || "Something went wrong. Try again.");
+  let epics = [], tasks = [], sprint = { active: null, history: [] }, appointments = [], activeAgent = "famops", loadSequence = 0;
+  let privateEpicIds = new Set(), privateEpicNames = new Set();
+  const isPrivateProject = project => ["home", "health"].includes(String(project.lane || "").toLowerCase()) ||
+    ["hm", "hlt"].includes(String(project.code || "").toLowerCase()) ||
+    ["home", "health"].includes(String(project.name || "").trim().toLowerCase());
+  const isPrivateTask = task => ["home", "health"].includes(String(task.lane || "").toLowerCase()) ||
+    privateEpicIds.has(task.epic_id) || privateEpicNames.has(task.epic);
+  let taskFilter = "all", projectFilter = "all", activePage = "dashboard", projectScope = "";
+
+  function chooseToPark(doing, target) {
+    const dialog = $("#limitDialog");
+    return new Promise(resolve => {
+      const finish = value => { dialog.close(); resolve(value); };
+      dialog.replaceChildren(
+        el("h2", { id: "limitTitle", textContent: "Which task are you parking?" }),
+        el("p", { textContent: "The Doing limit is " + LIMIT + ". Move one task back to To do before starting “" + target.title + "”." }),
+        ...doing.map(task => el("button", { className: "button light", type: "button", textContent: (task.key ? task.key + " · " : "") + task.title, onclick: () => finish(task.id) })),
+        el("div", { className: "modal-actions" },
+          el("button", { className: "button ghost", type: "button", textContent: "Keep all", onclick: () => finish(0) }),
+          el("button", { className: "button ghost", type: "button", textContent: "Cancel", onclick: () => finish(null) })
+        )
+      );
+      dialog.oncancel = event => { event.preventDefault(); finish(null); };
+      dialog.showModal();
+    });
+  }
+  async function beforeSend(method, path, body, undoing) {
+    if (undoing || method !== "PATCH" || path !== "/api/backlog" || !(body?.status === "doing" || body?.state === "doing")) return;
+    const rows = (await api({}, "/api/backlog")).filter(task => !isPrivateTask(task));
+    if (!wouldExceedDoingLimit(rows, body.id)) return;
+    const target = rows.find(row => row.id === body.id);
+    const doing = rows.filter(row => row.id !== body.id && statusOf(row) === "doing");
+    const park = await chooseToPark(doing, target);
+    if (park === null) throw new Error("Left it where it was.");
+    if (park) await send("PATCH", "/api/backlog", { id: park, status: "todo" });
+  }
+  const send = createSend(api, { beforeSend });
+  const priorityName = value => ["Low", "Medium", "Critical"][value - 1] || "—";
+  const priorityClass = value => value === 3 ? "critical" : value === 2 ? "medium" : value === 1 ? "low" : "muted";
+  const isDone = task => task.state === "done";
+  const openTasks = () => tasks.filter(task => !isDone(task));
+  const onSprint = task => !!sprint.active && task.sprint_id === sprint.active.id;
+  const visibleStatus = task => isDone(task) ? "done" : onSprint(task) ? statusOf(task) : "";
+  const dateLabel = date => date === isoDay() ? "Today" : date < isoDay() ? "Overdue" : niceDate(date);
+  const openFor = epic => openTasks().filter(task => task.epic_id === epic.id);
+  const nextTask = epic => openFor(epic).sort((a, b) => b.priority - a.priority || (a.due || "9999").localeCompare(b.due || "9999") || a.id - b.id)[0];
+  const nextText = epic => epic.next_step?.trim() || nextTask(epic)?.title || "Nothing open";
+  const needsText = epic => epic.needs_from_you?.trim() || "Nothing waiting";
+  const severityFor = epic => Math.max(0, ...openFor(epic).map(task => task.priority));
+  const countBy = status => tasks.filter(task => visibleStatus(task) === status).length;
+  document.addEventListener("click", e => {
+    if (e.target.id === "lookClassic") { try { localStorage.setItem(LOOK_KEY, "classic"); } catch {} location.href = "/"; }
+  });
+  const setLook = look => {
+    try { localStorage.setItem(LOOK_KEY, look); } catch {}
+  };
+
+  async function loadData() {
+    const sequence = ++loadSequence;
+    const [projects, backlog, currentSprint, calendar] = await Promise.all([
+      api({}, "/api/epics"), api({}, "/api/backlog"), api({}, "/api/sprint"), api({}, "/api/appointments")
+    ]);
+    if (sequence !== loadSequence) return;
+    const privateProjects = projects.filter(isPrivateProject);
+    privateEpicIds = new Set(privateProjects.map(project => project.id));
+    privateEpicNames = new Set(privateProjects.map(project => project.name));
+    epics = projects.filter(project => !isPrivateProject(project));
+    tasks = backlog.filter(task => !isPrivateTask(task));
+    sprint = currentSprint;
+    appointments = calendar.filter(item => !privateEpicNames.has(item.epic));
+    render();
+  }
+  const titleBlock = (title, subtitle, action) => el("div", { className: "page-head" },
+    el("div", {}, el("h1", { textContent: title }), el("p", { className: "subhead", textContent: subtitle })),
+    action || null
+  );
+  const sectionTitle = (title, href, linkText) => el("div", { className: "section-title" },
+    el("h2", { textContent: title }),
+    href ? el("a", { href, textContent: linkText || "See all" }) : null
+  );
+  const pill = (text, style = "") => el("span", { className: "pill " + style, textContent: text });
+  const empty = text => el("div", { className: "empty", textContent: text });
+  const patchTask = async (id, body) => {
+    try { await send("PATCH", "/api/backlog", { id, ...body }); await loadData(); }
+    catch (error) { showError(error); }
+  };
+  const checkboxTask = task => {
+    const checkbox = el("input", { type: "checkbox", checked: isDone(task), ariaLabel: "Mark " + task.title + (isDone(task) ? " unfinished" : " done") });
+    checkbox.addEventListener("change", () => { checkbox.disabled = true; patchTask(task.id, { status: checkbox.checked ? "done" : "todo" }); });
+    return checkbox;
+  };
+  function renderDashboard() {
+    const today = isoDay();
+    const dueNow = openTasks().filter(task => task.due && task.due <= today).sort((a, b) => a.due.localeCompare(b.due) || b.priority - a.priority);
+    const activeItems = sprint.active ? tasks.filter(onSprint) : [];
+    const done = activeItems.filter(task => task.state === "done").length;
+    const progress = activeItems.length ? Math.round(done / activeItems.length * 100) : 0;
+    const activeEpics = epics.filter(epic => epic.status === "active");
+    const sprintName = sprint.active?.name || (sprint.active ? niceDate(sprint.active.started_at.slice(0, 10)) + " sprint" : "No active sprint");
+    const endDay = sprint.active ? shift(sprint.active.started_at.slice(0, 10), sprint.active.days - 1) : "";
+    const daysLeft = sprint.active ? Math.max(0, Math.ceil((Date.parse(endDay + "T12:00:00") - Date.parse(today + "T12:00:00")) / 86400000) + 1) : 0;
+    const rightNow = el("section", { className: "section" }, sectionTitle("Right now", "#tasks", "Task list"));
+    if (dueNow.length) rightNow.append(el("div", { className: "panel" }, ...dueNow.map(task => el("div", { className: "task-line" },
+      checkboxTask(task), el("div", { className: "task-main" }, el("b", { textContent: task.title }), el("small", { textContent: (task.key || "Task") + " · " + (task.epic || "No project") })),
+      pill(dateLabel(task.due), task.due < today ? "overdue" : "today")
+    ))));
+    else rightNow.append(empty("Nothing overdue or due today."));
+    const sprints = el("section", { className: "section" }, sectionTitle("Sprint progress", "#board", "Open board"));
+    const sprintPanel = el("div", { className: "panel sprint-card" });
+    sprintPanel.append(el("div", { className: "sprint-top" },
+      el("div", {}, el("b", { textContent: sprintName }), el("small", { textContent: sprint.active ? niceDate(sprint.active.started_at.slice(0, 10)) + " to " + niceDate(endDay) + " · " + daysLeft + (daysLeft === 1 ? " day left" : " days left") : "Start a sprint from the board" })),
+      el("div", { className: "counts" }, ...["todo", "doing", "done"].map(status => el("span", {}, el("b", { textContent: activeItems.filter(task => task.state === status).length }), STATE[status])))
+    ), el("div", { className: "progress" }, el("i", { style: { width: progress + "%" } })));
+    if (sprint.active) {
+      const now = new Date(today + "T12:00:00"), monday = shift(today, -((now.getDay() + 6) % 7));
+      sprintPanel.append(el("div", { className: "week-strip" }, ...[0, 1, 2, 3, 4].map(offset => {
+        const day = shift(monday, offset), label = new Date(day + "T12:00:00").toLocaleDateString([], { weekday: "short" });
+        const scheduled = activeItems.filter(task => task.due === day);
+        return el("div", { className: "week-day" + (day === today ? " today" : "") }, label, el("span", { textContent: day.slice(8) }), ...scheduled.slice(0, 1).map(task => el("small", { textContent: task.key || task.title })));
+      })));
+    }
+    sprints.append(sprintPanel);
+    const projects = el("section", { className: "section" }, sectionTitle("Projects", "#project", "Open tracker"));
+    const projectCards = activeEpics.slice(0, 6).map(epic => el("a", { className: "pj-card", href: "#tasks?project=" + epic.id },
+      el("b", { textContent: epic.name }), el("small", { textContent: openFor(epic).length + " open" })
+    ));
+    projects.append(projectCards.length ? el("div", { className: "project-cards" }, ...projectCards) : empty("No active projects."));
+    const approvals = el("section", { className: "section" }, sectionTitle("Needs your approval"));
+    approvals.append(el("div", { className: "approval-empty" },
+      el("span", { className: "approval-mark", "aria-hidden": "true" }, "✓"),
+      el("div", {}, el("b", { textContent: "Nothing waiting" }), el("p", { textContent: "You are all caught up." }))
+    ));
+    view.replaceChildren(titleBlock("Good day, Alex", new Date(today + "T12:00:00").toLocaleDateString([], { weekday: "long", month: "short", day: "numeric" }), el("a", { className: "button", href: "#tasks", textContent: "+ Add a task" })),
+      approvals, rightNow, sprints, projects);
+    renderRail(activeItems);
+  }
+  function renderRail(activeItems) {
+    const today = isoDay(), d = new Date(today + "T12:00:00"), monday = shift(today, -((d.getDay() + 6) % 7));
+    const week = [0, 1, 2, 3, 4, 5, 6].map(offset => shift(monday, offset));
+    const activity = [...tasks].sort((a, b) => (b.updated_at || b.created_at || "").localeCompare(a.updated_at || a.created_at || "")).slice(0, 4);
+    const doingCount = tasks.filter(task => statusOf(task) === "doing").length;
+    const calendar = el("div", { className: "rail-card" },
+      el("div", { className: "cal-head" }, "This week", el("a", { href: "#schedule", textContent: "Open" })),
+      el("div", { className: "calendar-week" }, ...week.map(date => {
+        const day = new Date(date + "T12:00:00");
+        const count = appointments.filter(item => item.date === date).length + tasks.filter(task => task.due === date && !isDone(task)).length;
+        return el("div", { className: "calendar-day" + (date === today ? " today" : "") },
+          day.toLocaleDateString([], { weekday: "short" }).slice(0, 1), el("b", { textContent: day.getDate() }), count ? el("i", { "aria-label": count + " items" }) : null
+        );
+      }))
+    );
+    const limit = el("div", { className: "rail-card" },
+      el("h3", { textContent: "Doing limit" }),
+      el("div", { className: "doing-count", textContent: Math.min(doingCount, LIMIT) + " of " + LIMIT + " in progress" }),
+      el("div", { className: "doing-bars", "aria-label": Math.min(doingCount, LIMIT) + " of " + LIMIT }, ...[0, 1, 2].map(i => el("i", { className: i < Math.min(doingCount, LIMIT) ? "on" : "" })))
+    );
+    const recent = el("div", { className: "rail-card" }, el("h3", { textContent: "Activity" }));
+    recent.append(activity.length ? el("div", { className: "activity" }, ...activity.map(task => {
+      const when = task.updated_at || task.created_at;
+      const age = when ? Math.max(0, Math.floor((Date.now() - Date.parse(when)) / 86400000)) : 0;
+      return el("div", { className: "activity-row" },
+        el("img", { src: "/avatars/famops.svg", alt: "" }),
+        el("div", {}, el("b", { textContent: task.epic || "famops" }), el("small", { textContent: task.title + " · " + (age === 0 ? "Today" : age === 1 ? "Yesterday" : age + " days ago") }))
+      );
+    })) : empty("No recent task activity."));
+    rail.replaceChildren(calendar, limit, recent);
+    rail.hidden = false;
+  }
+  const severityPill = epic => {
+    const priority = severityFor(epic);
+    return priority ? pill(priorityName(priority), priorityClass(priority)) : pill("—", "muted");
+  };
+  const editCell = (epic, fieldName, fallback) => {
+    const override = epic[fieldName] || "";
+    const text = override || fallback;
+    const button = el("button", {
+      className: "cell-edit" + (override ? "" : " auto"),
+      type: "button",
+      textContent: text,
+      ariaLabel: "Edit " + (fieldName === "next_step" ? "Next step" : "Needs from you") + " for " + epic.name,
+      title: override ? "Click to edit; clear to restore automatic value" : "Automatic value; click to add your own"
+    });
+    button.addEventListener("click", () => {
+      const input = el("input", {
+        className: "inline-edit",
+        type: "text",
+        maxLength: 1000,
+        value: override,
+        placeholder: fallback,
+        ariaLabel: "Edit " + fieldName.replaceAll("_", " ") + " for " + epic.name
+      });
+      const save = async () => {
+        if (input.dataset.saved) return;
+        input.dataset.saved = "1";
+        const value = input.value.trim();
+        try {
+          await send("PATCH", "/api/epics", { id: epic.id, [fieldName]: value });
+          epic[fieldName] = value || null;
+          renderProjectTable();
+        } catch (error) {
+          delete input.dataset.saved;
+          showError(error);
+          input.focus();
+        }
+      };
+      input.addEventListener("blur", save);
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter") { event.preventDefault(); input.blur(); }
+        if (event.key === "Escape") { input.dataset.saved = "1"; renderProjectTable(); }
+      });
+      button.replaceWith(input);
+      input.focus();
+      input.select();
+    });
+    return button;
+  };
+  function renderProjectTable() {
+    const list = epics.filter(epic => projectFilter === "all" ||
+      projectFilter === "active" && epic.status === "active" ||
+      projectFilter === "paused" && epic.status !== "active" ||
+      projectFilter === "needs" && !!epic.needs_from_you?.trim());
+    const rows = list.map(epic => {
+      const severity = severityFor(epic), next = nextTask(epic);
+      const status = epic.status === "active" ? ["Active", "active"] : ["Paused", "muted"];
+      const row = el("tr", {},
+        el("td", { textContent: epic.code || "—" }),
+        el("td", {}, el("a", { href: "#tasks?project=" + epic.id, textContent: epic.name })),
+        el("td", {}, pill(status[0], status[1])),
+        el("td", { className: "severity" }, severity ? pill(priorityName(severity), priorityClass(severity)) : pill("—", "muted")),
+        el("td", {}, editCell(epic, "next_step", next?.title || "Nothing open")),
+        el("td", {}, editCell(epic, "needs_from_you", "Nothing waiting")),
+        el("td", { textContent: String(openFor(epic).length) })
+      );
+      return row;
+    });
+    $("#projectCards")?.replaceChildren(...(list.length ? list.map(epic => {
+      const severity = severityFor(epic), next = nextTask(epic), active = epic.status === "active";
+      return el("article", { className: "pj-card" },
+        el("div", { className: "pj-card-top" }, el("b", { textContent: epic.code || "—" }), el("a", { href: "#tasks?project=" + epic.id, textContent: epic.name }), pill(active ? "Active" : "Paused", active ? "active" : "muted")),
+        el("div", { className: "pj-card-meta" }, severity ? pill(priorityName(severity), priorityClass(severity)) : pill("—", "muted"), el("span", { textContent: openFor(epic).length + " open" })),
+        el("div", { className: "pj-card-line" }, el("b", { textContent: "Next: " }), editCell(epic, "next_step", next?.title || "Nothing open")),
+        ...(epic.needs_from_you?.trim() ? [el("div", { className: "pj-card-line" }, el("b", { textContent: "Needs you: " }), editCell(epic, "needs_from_you", "Nothing waiting"))] : []));
+    }) : [el("p", { className: "message", textContent: "No projects match this filter." })]));
+    $("#projectTableBody").replaceChildren(...(rows.length ? rows : [el("tr", {}, el("td", { colSpan: 7 }, "No projects match this filter."))]));
+  }
+  function filterSelect(options, current, apply) {
+    const select = el("select", { className: "filter-select", "aria-label": "Filter" }, ...options.map(([label, value]) => el("option", { value, textContent: label, selected: value === current })));
+    select.addEventListener("change", () => apply(select.value));
+    return select;
+  }
+  function renderProject() {
+    const head = titleBlock("Project tracker", "One row per project · Next step is ranked by severity, then due date", el("div", { className: "head-actions" }, el("span", { id: "pfSlot" }), el("button", { className: "button light", type: "button", id: "downloadProjects", textContent: "Download sheet" })));
+    const counts = [
+      ["All " + epics.length, "all"], ["Active " + epics.filter(e => e.status === "active").length, "active"],
+      ["Needs you " + epics.filter(e => e.needs_from_you?.trim()).length, "needs"], ["Paused " + epics.filter(e => e.status !== "active").length, "paused"]
+    ];
+    const chips = el("div", { className: "chips" }, ...counts.map(([label, filter]) => {
+      const button = el("button", { className: "chip", type: "button", textContent: label, "aria-pressed": projectFilter === filter });
+      button.addEventListener("click", () => { projectFilter = filter; renderProject(); });
+      return button;
+    }));
+    const table = el("div", { className: "table-wrap has-cards" }, el("table", { className: "data-table" },
+      el("thead", {}, el("tr", {}, ...["ID", "Project", "Status", "Severity", "Next step", "Needs from you", "Open"].map(label => el("th", { textContent: label })))),
+      el("tbody", { id: "projectTableBody" })
+    ));
+    view.replaceChildren(head, chips, table, el("div", { className: "pj-cards", id: "projectCards" }));
+    $("#pfSlot").replaceWith(filterSelect(counts, projectFilter, value => { projectFilter = value; renderProject(); }));
+    renderProjectTable();
+    $("#downloadProjects").addEventListener("click", downloadProjects);
+  }
+  function downloadProjects() {
+    const rows = [["ID", "Project", "Status", "Severity", "Next step", "Needs from you", "Open"], ...epics.map(epic => [
+      epic.code || "", epic.name, epic.status === "active" ? "Active" : "Paused",
+      priorityName(severityFor(epic)), nextText(epic), needsText(epic), openFor(epic).length
+    ])];
+    const csv = rows.map(row => row.map(value => {
+      let text = String(value ?? "");
+      if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
+      return '"' + text.replaceAll('"', '""') + '"';
+    }).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+    const link = el("a", { href: url, download: "famops project sheet " + isoDay() + ".csv" });
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+  const epicCodeText = epic => epic.code ? epic.code + " · " : "";
+  function chipPick(label, className, options, current, apply) {
+    const wrap = el("span", { className: "chip-pick" }, pill(label, className));
+    const select = el("select", { "aria-label": "Change" }, ...options.map(([text, value]) => el("option", { value, textContent: text, selected: String(value) === String(current) })));
+    select.addEventListener("click", event => event.stopPropagation());
+    select.addEventListener("change", () => apply(select.value));
+    wrap.append(select);
+    return wrap;
+  }
+  const STATUS_OPTIONS = [["To do", "todo"], ["Doing", "doing"], ["Done", "done"]];
+  const PRIORITY_OPTIONS = [["Low", 1], ["Medium", 2], ["Critical", 3]];
+  function openTask(task) {
+    const dialog = $("#taskDialog");
+    const status = visibleStatus(task) || "todo";
+    const title = el("input", { className: "tv-title", value: task.title, maxLength: 200, "aria-label": "Task title" });
+    const project = el("select", {}, ...epics.filter(e => !e.closed_at || e.id === task.epic_id).map(e => el("option", { value: e.id, textContent: e.name, selected: e.id === task.epic_id })));
+    const statusSel = el("select", {}, ...STATUS_OPTIONS.map(([text, value]) => el("option", { value, textContent: text, selected: value === status })));
+    const prioritySel = el("select", {}, ...PRIORITY_OPTIONS.map(([text, value]) => el("option", { value, textContent: text, selected: value === task.priority })));
+    const due = el("input", { type: "date", value: task.due || "" });
+    const notes = el("textarea", { placeholder: "Notes", value: task.notes || "" }); notes.value = task.notes || "";
+    const message = el("p", { className: "message", "aria-live": "polite" });
+    const close = el("button", { className: "button light", type: "button", textContent: "Close" });
+    const save = el("button", { className: "button", type: "submit", textContent: "Save" });
+    close.addEventListener("click", () => dialog.close());
+    const form = el("form", {},
+      el("div", { className: "tv-head" }, el("span", { textContent: (task.key || "") + (task.epic ? " · " + task.epic : "") }), el("span", { textContent: "Esc to close" })),
+      title,
+      el("div", { className: "tv-grid" },
+        el("label", { className: "field" }, "Project", project),
+        visibleStatus(task) ? el("label", { className: "field" }, "Status", statusSel) : el("div", { className: "field" }, "Status", el("span", { className: "message", textContent: "Not in a sprint" })),
+        el("label", { className: "field" }, "Priority", prioritySel),
+        el("label", { className: "field" }, "Due date", due)),
+      el("label", { className: "field" }, "Notes", notes),
+      message,
+      el("div", { className: "tv-actions" }, close, save));
+    form.addEventListener("submit", async event => {
+      event.preventDefault(); save.disabled = true;
+      try {
+        const body = { id: task.id, title: title.value, epic_id: Number(project.value), priority: Number(prioritySel.value), notes: notes.value };
+        if (due.value) body.due = due.value;
+        await send("PATCH", "/api/backlog", body);
+        if (visibleStatus(task) && statusSel.value !== status) await send("PATCH", "/api/backlog", { id: task.id, status: statusSel.value });
+        dialog.close(); await loadData(); note("Task saved.");
+      } catch (error) { message.textContent = error.message; save.disabled = false; }
+    });
+    dialog.replaceChildren(form);
+    dialog.showModal();
+  }
+  function taskCards(filtered) {
+    return el("div", { className: "task-cards" }, ...filtered.map(task => {
+      const status = visibleStatus(task), due = task.due ? dateLabel(task.due) : "No date";
+      const card = el("article", { className: "task-card" },
+        el("div", { className: "task-card-top" }, checkboxTask(task), el("div", { className: "task-card-title" }, task.title, el("div", { className: "task-card-key" }, task.key || "", status ? chipPick(STATE[status], status === "doing" ? "doing" : status === "done" ? "done" : "", STATUS_OPTIONS, status, value => patchTask(task.id, { status: value })) : pill("Not in a sprint", "muted")))),
+        el("div", { className: "task-info" },
+          pill(task.epic || "No project", "muted"),
+          chipPick(priorityName(task.priority), priorityClass(task.priority), PRIORITY_OPTIONS, task.priority, value => patchTask(task.id, { priority: Number(value) })),
+          pill(due, due === "Overdue" ? "overdue" : due === "Today" ? "today" : "muted")));
+      let timer = null;
+      card.addEventListener("click", event => {
+        if (event.target.closest("input,select,.chip-pick")) return;
+        if (timer) { clearTimeout(timer); timer = null; openTask(task); return; }
+        timer = setTimeout(() => { timer = null; card.classList.toggle("open"); }, 260);
+      });
+      return card;
+    }));
+  }
+  function renderTaskList() {
+    const scoped = projectScope ? epics.find(e => String(e.id) === projectScope) : null;
+    const source = scoped ? tasks.filter(task => task.epic_id === scoped.id) : tasks;
+    const filters = [["All", "all"], ["To do", "todo"], ["Doing", "doing"], ["Done", "done"], ["Not in a sprint", "none"]];
+    const chips = el("div", { className: "chips" }, ...filters.map(([label, filter]) => {
+      const button = el("button", { className: "chip", type: "button", textContent: label, "aria-pressed": taskFilter === filter });
+      button.addEventListener("click", () => { taskFilter = filter; renderTaskList(); });
+      return button;
+    }));
+    const taskSelect = filterSelect(filters, taskFilter, value => { taskFilter = value; renderTaskList(); });
+    const form = el("form", { className: "panel quick-add", id: "quickAdd" },
+      el("label", { className: "field" }, "What needs doing?", el("input", { name: "title", maxLength: 200, required: true, placeholder: "Add a task" })),
+      el("label", { className: "field" }, "Project", el("select", { name: "epic_id", required: true }, el("option", { value: "", textContent: "Choose a project" }), ...epics.filter(e => !e.closed_at).map(e => el("option", { value: e.id, textContent: e.name, selected: !!scoped && e.id === scoped.id })))),
+      el("label", { className: "field" }, "Severity", el("select", { name: "priority" }, ...PRIORITY.map(([value, label]) => el("option", { value, textContent: label.replace(/^\d+\s*-\s*/, ""), selected: value === 2 })))),
+      el("label", { className: "field" }, "Due date", el("input", { name: "due", type: "date" })),
+      el("button", { className: "button", type: "submit", textContent: "+ Add task" }),
+      el("label", { className: "no-date", style: { gridColumn: "1 / -1" } }, el("input", { name: "someday", type: "checkbox" }), "Idea or someday (no due date)")
+    );
+    const formMessage = el("p", { className: "message", id: "quickMessage", "aria-live": "polite" });
+    const addToggle = el("button", { className: "add-toggle", type: "button", textContent: "+", "aria-label": "Add a task" });
+    addToggle.addEventListener("click", () => { form.classList.toggle("show"); if (form.classList.contains("show")) form.querySelector("input[name=title]").focus(); });
+    const filtered = source.filter(task => taskFilter === "all" ||
+      taskFilter === "none" && !onSprint(task) && !isDone(task) ||
+      taskFilter === "done" && visibleStatus(task) === "done" ||
+      taskFilter === "todo" && visibleStatus(task) === "todo" ||
+      taskFilter === "doing" && visibleStatus(task) === "doing"
+    ).sort((a, b) => {
+      const aDue = a.due || "9999", bDue = b.due || "9999";
+      return aDue.localeCompare(bDue) || b.priority - a.priority || a.id - b.id;
+    });
+    const table = el("div", { className: "table-wrap has-cards" }, el("table", { className: "data-table", style: { minWidth: "900px" } },
+      el("thead", {}, el("tr", {}, ...["", "ID", "Task", "Project", "Status", "Severity", "Due"].map(label => el("th", { textContent: label })))),
+      el("tbody", {}, ...(filtered.length ? filtered.map(task => {
+        const status = visibleStatus(task);
+        const due = task.due ? dateLabel(task.due) : "—";
+        const row = el("tr", { style: { cursor: "pointer" }, title: "Double-click to open" },
+          el("td", {}, checkboxTask(task)),
+          el("td", { textContent: task.key || "—" }),
+          el("td", { textContent: task.title }),
+          el("td", { textContent: task.epic || "—" }),
+          el("td", {}, status ? pill(STATE[status], status === "doing" ? "doing" : status === "done" ? "done" : "") : pill("—", "muted")),
+          el("td", {}, pill(priorityName(task.priority), priorityClass(task.priority))),
+          el("td", {}, pill(due, due === "Overdue" ? "overdue" : due === "Today" ? "today" : "muted"))
+        );
+        row.addEventListener("dblclick", () => openTask(task));
+        return row;
+      }) : [el("tr", {}, el("td", { colSpan: 7 }, "No tasks match this filter."))]))
+    ));
+    view.replaceChildren(scoped ? titleBlock(scoped.name, (epicCodeText(scoped)) + "Only this project’s tasks", el("a", { className: "button light", href: "#tasks", textContent: "All projects" })) : titleBlock("Task list", "Every task across every project · a dash means it is not in the active sprint"), form, formMessage, taskSelect, chips, table, taskCards(filtered));
+    view.querySelector("h1").append(addToggle);
+    $("#quickAdd").addEventListener("submit", async event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget), title = String(data.get("title") || "").trim();
+      const due = String(data.get("due") || ""), someday = data.get("someday") === "on";
+      if (!due && !someday) { formMessage.textContent = "Choose a due date, or mark this as an idea or someday."; return; }
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      button.disabled = true;
+      try {
+        await send("POST", "/api/backlog", { title, epic_id: Number(data.get("epic_id")), priority: Number(data.get("priority")), due: due || null, someday });
+        await loadData(); note("Task added.");
+      } catch (error) { formMessage.textContent = error.message; }
+      button.disabled = false;
+    });
+  }
+  function taskCard(task, status, active) {
+    const drag = active && !isDone(task);
+    const card = el("article", { className: "board-task", draggable: drag, "data-task-id": task.id },
+      el("h3", { textContent: task.title }),
+      el("div", { className: "board-meta" }, el("b", { textContent: task.key || "—" }), pill(task.epic || "No project", "muted"), pill(priorityName(task.priority), priorityClass(task.priority))),
+      task.due ? el("small", { textContent: "Due " + niceDate(task.due) }) : null
+    );
+    if (active && !isDone(task)) {
+      const select = el("select", { ariaLabel: "Move " + task.title }, ...["todo", "doing", "done"].map(value => el("option", { value, textContent: STATE[value], selected: value === status })));
+      select.addEventListener("change", () => patchTask(task.id, { status: select.value }));
+      card.append(select);
+      card.addEventListener("dragstart", event => { event.dataTransfer.setData("text/plain", String(task.id)); event.dataTransfer.effectAllowed = "move"; });
+    }
+    return card;
+  }
+  function renderBoard() {
+    const active = sprint.active;
+    const mine = active ? tasks.filter(onSprint) : [];
+    const dueOutside = openTasks().filter(task => !onSprint(task) && task.due).sort((a, b) => a.due.localeCompare(b.due) || b.priority - a.priority);
+    const pageHead = titleBlock("Board", active ? (active.name || "Active sprint") + " · " + active.days + " day sprint" : "No sprint is running", active ? el("button", { className: "button dark", type: "button", textContent: "Finish sprint", onclick: () => $("#finishDialog").showModal() }) : el("button", { className: "button", type: "button", textContent: "Start a sprint", onclick: openStartDialog }));
+    const strip = el("div", { className: "board-strip" }, el("b", { textContent: "Due, not in sprint (" + dueOutside.length + ")" }));
+    if (!dueOutside.length) strip.append(el("span", { className: "subhead", textContent: "Nothing due outside this sprint." }));
+    for (const task of dueOutside.slice(0, 8)) {
+      strip.append(pill((task.key ? task.key + " " : "") + task.title + " · " + dateLabel(task.due), task.due < isoDay() ? "overdue" : task.due === isoDay() ? "today" : "muted"));
+      if (active) strip.append(el("button", { className: "button light", type: "button", textContent: "Add", ariaLabel: "Add " + task.title + " to sprint", onclick: async () => {
+        try { await send("PATCH", "/api/sprint", { add: [task.id] }); await loadData(); }
+        catch (error) { showError(error); }
+      } }));
+    }
+    const columns = el("div", { className: "columns" }, ...["todo", "doing", "done"].map(status => {
+      const group = mine.filter(task => task.state === status);
+      const column = el("section", { className: "board-column", "data-status": status },
+        el("h2", { textContent: STATE[status] + " · " + group.length }),
+        el("div", { className: "board-cards" }, ...(group.length ? group.map(task => taskCard(task, status, !!active)) : [el("p", { className: "drop-hint", textContent: "Drop a task here" })]))
+      );
+      column.addEventListener("dragover", event => { if (active) event.preventDefault(); });
+      column.addEventListener("drop", async event => {
+        if (!active) return;
+        event.preventDefault();
+        const id = Number(event.dataTransfer.getData("text/plain"));
+        const task = mine.find(item => item.id === id);
+        if (task && task.state !== status) await patchTask(id, { status });
+      });
+      return column;
+    }));
+    view.replaceChildren(pageHead, strip, columns);
+  }
+  function openStartDialog() {
+    const dialog = $("#startDialog"), eligible = tasks.filter(task => !isDone(task) && ["product", "planned"].includes(task.state));
+    const days = el("select", { name: "days" }, ...[3, 4, 5, 6, 7].map(value => el("option", { value, textContent: value + " days", selected: value === 5 })));
+    const name = el("input", { name: "name", maxLength: 80, placeholder: "Optional sprint name" });
+    const list = el("div", { className: "pick-list" });
+    const dateFor = () => shift(isoDay(), Number(days.value) - 1);
+    for (const task of eligible) {
+      const tick = el("input", { type: "checkbox", name: "task", value: task.id, ariaLabel: "Select " + task.title });
+      tick.id = "sprint-task-" + task.id;
+      const due = task.due ? el("small", { textContent: "Due " + niceDate(task.due) }) : el("input", { type: "date", "data-due-for": task.id, value: dateFor(), ariaLabel: "Due date for " + task.title });
+      list.append(el("div", { className: "pick-row" },
+        tick,
+        el("label", { htmlFor: tick.id }, el("b", { textContent: (task.key ? task.key + " · " : "") + task.title }), el("small", { textContent: task.epic || "No project" })),
+        due
+      ));
+    }
+    days.addEventListener("change", () => {
+      for (const input of list.querySelectorAll("input[type=date]")) if (!input.dataset.own) input.value = dateFor();
+    });
+    list.addEventListener("input", event => { if (event.target.matches("input[type=date]")) event.target.dataset.own = "1"; });
+    const message = el("p", { className: "message", "aria-live": "polite" });
+    const form = el("form", {},
+      el("label", { className: "field" }, "Sprint length", days),
+      el("label", { className: "field" }, "Sprint name (optional)", name),
+      el("p", { className: "subhead", textContent: "Every task needs a due date before it can enter a sprint." }),
+      list.children.length ? list : empty("Add a task with a due date before starting a sprint."),
+      message,
+      el("div", { className: "modal-actions" },
+        el("button", { className: "button", type: "submit", textContent: "Start sprint" }),
+        el("button", { className: "button ghost", type: "button", textContent: "Cancel", onclick: () => dialog.close() })
+      )
+    );
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const ids = [...list.querySelectorAll('input[name="task"]:checked')].map(input => Number(input.value));
+      if (!ids.length) { message.textContent = "Select at least one task."; return; }
+      const missing = ids.map(id => list.querySelector('[data-due-for="' + id + '"]')).filter(input => input && !input.value);
+      if (missing.length) { message.textContent = "Add a due date for each selected task."; return; }
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      try {
+        for (const id of ids) {
+          const due = list.querySelector('[data-due-for="' + id + '"]')?.value;
+          if (due) await send("PATCH", "/api/backlog", { id, due });
+        }
+        await send("POST", "/api/sprint", { days: Number(days.value), ids, name: name.value.trim() });
+        dialog.close(); location.hash = "#board"; await loadData(); note("Sprint started.");
+      } catch (error) { message.textContent = error.message; }
+      button.disabled = false;
+    });
+    dialog.replaceChildren(el("h2", { id: "startTitle", textContent: "Start a sprint" }), el("p", { textContent: "Choose the work and give each task a due date." }), form);
+    dialog.showModal();
+  }
+  $("#finishForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    try {
+      await send("PUT", "/api/sprint", Object.fromEntries(new FormData(form)));
+      $("#finishDialog").close(); form.reset(); await loadData(); note("Sprint finished and saved to History.");
+    } catch (error) { $("#finishMessage").textContent = error.message; }
+    button.disabled = false;
+  });
+  $$("[data-close]").forEach(button => button.addEventListener("click", () => $("#" + button.dataset.close).close()));
+  const WHO = {
+    famops: ["famops", "Your household assistant", "famops"]
+  };
+  function openAgent(id) {
+    activeAgent = id;
+    renderAgents();
+  }
+  function renderAgents() {
+    const ids = Object.keys(WHO);
+    const grid = el("div", { className: "agent-grid" }, ...ids.map(id => {
+      const [name, role, image] = WHO[id];
+      return el("button", { className: "agent-card", type: "button", "aria-pressed": activeAgent === id, onclick: () => openAgent(id) },
+        el("img", { src: "/avatars/" + image + ".jpg", alt: "" }),
+        el("span", {}, el("b", { textContent: name }), el("small", { textContent: role }))
+      );
+    }));
+    const [name, role, image] = WHO[activeAgent];
+    const panel = el("section", { className: "panel agent-chat" },
+      el("iframe", { className: "agent-frame", src: "/?dock=1&look=new" + themeQ() + "#" + activeAgent, title: name + " chat", allow: "microphone; web-share; clipboard-write" })
+    );
+    view.replaceChildren(titleBlock("Agents", "Talk to famops or choose a specialist."), el("div", { className: "agent-layout" }, grid, panel));
+  }
+  function renderSettings() {
+    view.replaceChildren(titleBlock("Settings", "Make famops look the way you like."),
+      el("section", { className: "panel" }, el("h2", { textContent: "Appearance" }),
+        el("div", { className: "settings-row" }, el("div", {}, el("b", { textContent: "Dark mode" }), el("p", { textContent: "Switch between light and dark." })), el("button", { className: "button light", type: "button", textContent: "Switch light or dark", onclick: () => $("[data-theme-toggle]").click() })),
+        el("p", { className: "subhead", textContent: "This is a demo. All names and tasks are made up, and changes are saved only in this browser." })
+      )
+    );
+  }
+  function renderSchedule() {
+    const days = [...new Set(appointments.map(item => item.date))].sort();
+    const form = el("form", { className: "panel", style: { display: "grid", gap: "10px", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", alignItems: "end" } },
+      el("label", { className: "field", style: { gridColumn: "1 / -1" } }, "What is it?", el("input", { name: "title", required: true, maxLength: 200, placeholder: "Dentist, practice, dinner…" })),
+      el("label", { className: "field" }, "Date", el("input", { name: "date", type: "date", required: true, value: isoDay(1) })),
+      el("label", { className: "field" }, "Time", el("input", { name: "time", type: "time", required: true, value: "09:00" })),
+      el("label", { className: "field" }, "Project", el("select", { name: "epic_id" }, el("option", { value: "", textContent: "None" }), ...epics.map(epic => el("option", { value: epic.id, textContent: epic.name })))),
+      el("button", { className: "button", type: "submit", textContent: "Add" })
+    );
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      try {
+        await send("POST", "/api/appointments", { title: String(data.get("title")).trim(), date: data.get("date"), time: data.get("time"), location: "", notes: "", epic_id: data.get("epic_id") ? Number(data.get("epic_id")) : null });
+        await loadData(); note("Added to your schedule.");
+      } catch (error) { showError(error); }
+    });
+    const list = days.length ? days.map(day => el("section", { className: "panel" }, el("h3", { textContent: niceDate(day) }),
+      ...appointments.filter(item => item.date === day).map(item => el("div", { className: "task-line" },
+        el("div", { className: "task-main" }, el("b", { textContent: item.title }), el("small", { textContent: [clock(item.time), item.location, item.epic].filter(Boolean).join(" · ") })),
+        el("button", { className: "button ghost", type: "button", textContent: "Remove", onclick: async () => { try { await send("DELETE", "/api/appointments?id=" + item.id); await loadData(); } catch (error) { showError(error); } } })
+      )))) : [empty("Nothing scheduled yet.")];
+    view.replaceChildren(titleBlock("Schedule", "Appointments and plans, in date order."), form, ...list);
+  }
+  function renderAnalytics() {
+    const done = tasks.filter(isDone).length, activeCount = tasks.filter(task => !isDone(task)).length;
+    view.replaceChildren(titleBlock("Analytics", "A quick view of your current work."),
+      el("div", { className: "project-cards" },
+        ...[[epics.length, "Projects", "var(--lav)"], [activeCount, "Open tasks", "var(--lime)"], [done, "Completed tasks", "var(--mint)"]].map(([value, label, color]) =>
+          el("article", { className: "panel", style: { background: color } }, el("b", { style: { display: "block", fontSize: "30px" }, textContent: String(value) }), el("span", { textContent: label }))
+        )
+      ),
+      el("section", { className: "panel" }, el("h2", { textContent: "Finished sprints" }), ...(sprint.history.length ? sprint.history.map(item => el("div", { className: "task-line" }, el("div", { className: "task-main" }, el("b", { textContent: item.name || "Sprint" }), el("small", { textContent: (() => { try { return JSON.parse(item.done_list || "[]").length; } catch { return 0; } })() + " tasks finished · " + (item.went_well || "") })))) : [empty("No finished sprints yet.")]))
+    );
+  }
+  function renderSupport() {
+    view.replaceChildren(titleBlock("Support", "This is a demo workspace."), el("section", { className: "panel" }, el("p", { className: "subhead", textContent: "All data here is sample data." })));
+  }
+  function render() {
+    const [pageName, pageQuery] = location.hash.slice(1).split("?");
+    activePage = pageName || "dashboard";
+    projectScope = new URLSearchParams(pageQuery || "").get("project") || "";
+    document.body.dataset.page = activePage;
+    const labels = { dashboard: "Dashboard", project: "Project", tasks: "Task list", board: "Board", schedule: "Schedule", agents: "Agents", analytics: "Analytics", settings: "Settings", support: "Support" };
+    $("#crumb").textContent = labels[activePage] || "Dashboard";
+    $$("[data-nav]").forEach(link => link.setAttribute("aria-current", link.dataset.nav === activePage ? "page" : "false"));
+    if (activePage === "dashboard") renderDashboard();
+    else {
+      rail.hidden = true;
+      rail.replaceChildren();
+      if (activePage === "project") renderProject();
+      else if (activePage === "tasks") renderTaskList();
+      else if (activePage === "board") renderBoard();
+      else if (activePage === "agents") renderAgents();
+      else if (activePage === "schedule") renderSchedule();
+      else if (activePage === "analytics") renderAnalytics();
+      else if (activePage === "settings") renderSettings();
+      else renderSupport();
+    }
+  }
+  if (document.documentElement.classList.contains("dark")) $$("[data-theme-toggle]").forEach(b => b.textContent = "☀");
+  const themeQ = () => document.documentElement.classList.contains("dark") ? "&theme=dark" : "";
+  $$("[data-theme-toggle]").forEach(btn => btn.addEventListener("click", () => {
+    const dark = document.documentElement.classList.toggle("dark");
+    try { localStorage.setItem("famops-theme", dark ? "dark" : "light"); } catch {}
+    $$("[data-theme-toggle]").forEach(b => b.textContent = dark ? "☀" : "☾");
+    if (activePage === "agents" || activePage === "schedule") render();
+    if (!$("#sheet").hidden) openSheet();
+  }));
+  const sidebarEl = $(".sidebar"), burger = $("#burger");
+  const closeMenu = () => { sidebarEl.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); };
+  burger.addEventListener("click", () => burger.setAttribute("aria-expanded", String(sidebarEl.classList.toggle("open"))));
+  $$(".sidebar .navlink, .sidebar .logout").forEach(item => item.addEventListener("click", closeMenu));
+  let sheetWho = "famops";
+  function openSheet(id) {
+    sheetWho = id || sheetWho;
+    $("#sheetPicks").replaceChildren(...Object.keys(WHO).map(k => el("button", { type: "button", className: "sheet-pick", "aria-pressed": k === sheetWho, "aria-label": WHO[k][0], onclick: () => openSheet(k) }, el("img", { src: "/avatars/" + WHO[k][2] + ".jpg", alt: "" }))));
+    $("#sheetBody").replaceChildren(el("iframe", { src: "/?dock=1&look=new" + themeQ() + "#" + sheetWho, title: WHO[sheetWho][0] + " chat", allow: "microphone; web-share; clipboard-write" }));
+    $("#sheet").hidden = false;
+  }
+  $("#fab").addEventListener("click", () => openSheet());
+  $("#sheetClose").addEventListener("click", () => { $("#sheet").hidden = true; $("#sheetBody").replaceChildren(); });
+  addEventListener("hashchange", () => loadData().catch(showError));
+  addEventListener("message", event => {
+    if (event.origin !== location.origin) return;
+    const frame = $(".agent-frame");
+    if (frame && event.source === frame.contentWindow && event.data?.changed) loadData().catch(showError);
+  });
+  $("#logout").addEventListener("click", () => {
+    try { localStorage.removeItem("key"); } catch {}
+    key = "";
+    lock("Logged out.");
+    passcode.value = "";
+  });
+  $("#loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    key = passcode.value.trim();
+    if (!key) return;
+    loginNote.textContent = "Checking…";
+    try {
+      await api({}, "/api/items?since=" + encodeURIComponent(new Date().toISOString()));
+      login.hidden = true; app.hidden = false; passcode.value = "";
+      await loadData();
+    } catch (error) { loginNote.textContent = error.message; }
+  });
+  if (key) {
+    api({}, "/api/items?since=" + encodeURIComponent(new Date().toISOString()))
+      .then(() => { login.hidden = true; app.hidden = false; return loadData(); })
+      .catch(error => { if (!key) lock(error.message); else loginNote.textContent = error.message; });
+  } else lock();
+})();
+</script>
+</body>
+</html>
